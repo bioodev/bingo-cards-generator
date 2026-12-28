@@ -36,8 +36,9 @@ footer { background: var(--blue); color: var(--blue-light); text-align: center; 
 h2 { font-size: 1.5rem; line-height: 1.33; margin-bottom: .25rem; }
 .hint { color: var(--muted); font-size: .875rem; margin-bottom: 1.5rem; }
 label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .5rem; color: #334155; }
-input { width: 100%; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem; }
-input:focus { outline: 2px solid #3b82f6; outline-offset: 0; }
+input, select { width: 100%; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem; background: #fff; }
+input:focus, select:focus { outline: 2px solid #3b82f6; outline-offset: 0; }
+label.spaced { margin-top: 1rem; }
 .field-error { color: var(--error); font-size: .875rem; margin-top: .5rem; }
 .wait { color: var(--muted); font-size: .875rem; margin-top: .75rem; text-align: center; }
 .alert { margin-top: 1rem; color: var(--error); font-size: .875rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: .5rem; padding: .5rem 1rem; }

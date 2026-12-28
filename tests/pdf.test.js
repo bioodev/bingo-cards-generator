@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { PDFDocument, StandardFonts } from "../public/vendor/pdf-lib.esm.min.js";
-import { generateBingoCard, generateBingoPdf, placeText } from "../public/src/pdf.js";
-import { normalizeCardCount } from "../public/src/constants.js";
+import { columnRanges, generateBingoCard, generateBingoPdf, placeText } from "../public/src/pdf.js";
+import { normalizeCardCount, normalizeGridSize } from "../public/src/constants.js";
 
 const CELL = 115;
 const boldFont = async () =>
@@ -24,12 +24,47 @@ test("FREE no se sale de la casilla", async () => {
   assert.ok(font.widthOfTextAtSize("FREE", size) <= CELL - 16 + 0.01);
 });
 
-test("cada columna tiene 5 números únicos dentro de su rango", () => {
-  for (let n = 0; n < 200; n++) {
-    Object.values(generateBingoCard()).forEach((numbers, i) => {
-      assert.equal(new Set(numbers).size, 5);
-      assert.ok(numbers.every((v) => v >= i * 15 + 1 && v <= i * 15 + 15));
-    });
+test("el título usa todo el ancho de la banda sin achicarse", async () => {
+  const font = await boldFont();
+  const { x, size } = placeText(font, "BINGO", 80, CELL * 3, CELL);
+  assert.equal(size, 80);
+  assert.ok(Math.abs(x + font.widthOfTextAtSize("BINGO", size) / 2 - (CELL * 3) / 2) < 0.01);
+});
+
+test("las 75 bolas se reparten entre las columnas sin huecos", () => {
+  assert.deepEqual(columnRanges(5), [[1, 15], [16, 30], [31, 45], [46, 60], [61, 75]]);
+  for (let size = 3; size <= 8; size++) {
+    const ranges = columnRanges(size);
+    assert.equal(ranges.length, size);
+    assert.equal(ranges[0][0], 1);
+    assert.equal(ranges.at(-1)[1], 75);
+    ranges.slice(1).forEach(([start], i) => assert.equal(start, ranges[i][1] + 1));
+    ranges.forEach(([start, end]) => assert.ok(end - start + 1 >= size));
+  }
+});
+
+test("cada columna tiene números únicos dentro de su rango", () => {
+  for (let size = 3; size <= 8; size++) {
+    const ranges = columnRanges(size);
+    for (let n = 0; n < 100; n++) {
+      const card = generateBingoCard(size);
+      assert.equal(card.length, size);
+      card.forEach((numbers, i) => {
+        assert.equal(new Set(numbers).size, size);
+        assert.ok(numbers.every((v) => v >= ranges[i][0] && v <= ranges[i][1]));
+      });
+    }
+  }
+});
+
+test("el tamaño de grilla se ajusta a 3–8 y por defecto es 5", () => {
+  assert.deepEqual([2, 4.7, 20, "x", undefined].map(normalizeGridSize), [3, 4, 8, 5, 5]);
+});
+
+test("genera el PDF en todos los tamaños", async () => {
+  for (let gridSize = 3; gridSize <= 8; gridSize++) {
+    const bytes = await generateBingoPdf({ numberOfCards: 2, gridSize, config: { imageUrl: "data:,x" } });
+    assert.equal((await PDFDocument.load(bytes)).getPageCount(), 2);
   }
 });
 

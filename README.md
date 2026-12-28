@@ -10,7 +10,8 @@ Sin servidor, sin registro y sin paso de build.
 ## Uso
 
 1. Elige la cantidad de cartones (1 a 100).
-2. Descarga el PDF (A4, un cartón por página) e imprímelo.
+2. Elige el tamaño: 3x3, 4x4, 5x5 (por defecto) o personalizado hasta 8x8.
+3. Descarga el PDF (A4, un cartón por página) e imprímelo.
 
 ## Tecnología
 
@@ -57,7 +58,8 @@ tests/             pruebas del PDF
 
 ## Límites
 
-- Solo bingo de 75 bolas.
+- Solo bingo de 75 bolas y cartones cuadrados. Con 9x9 no alcanzan los números.
+- El logo va al centro solo en tamaños impares; en los pares no hay casilla central.
 - Los cartones son aleatorios: no se comprueba que no se repitan, aunque es muy improbable.
 - El logo se cambia reemplazando `public/logo.png` (PNG, idealmente cuadrado).
 

@@ -1,6 +1,6 @@
 import { useState } from "../vendor/hooks.mjs";
 import { html } from "./html.js";
-import { MAX_CARDS, MIN_CARDS } from "./constants.js";
+import { MAX_CARDS, MAX_GRID, MIN_CARDS, MIN_GRID } from "./constants.js";
 
 export const Header = () => html`
   <header>
@@ -20,14 +20,27 @@ export const Footer = () => html`
   </footer>
 `;
 
-export const BingoForm = ({ initialValue, onSubmit, busy }) => {
+const PRESETS = [3, 4, 5];
+
+export const BingoForm = ({ initialValue, initialGrid, onSubmit, busy }) => {
   const [numberOfCards, setNumberOfCards] = useState(initialValue);
   const value = Number(numberOfCards);
   const isValid = Number.isInteger(value) && value >= MIN_CARDS && value <= MAX_CARDS;
+  const [custom, setCustom] = useState(!PRESETS.includes(initialGrid));
+  const [gridSize, setGridSize] = useState(initialGrid);
+  const grid = Number(gridSize);
+  const isGridValid = Number.isInteger(grid) && grid >= MIN_GRID && grid <= MAX_GRID;
+  const canSubmit = isValid && isGridValid && !busy;
+
+  const handleGridChoice = (event) => {
+    const choice = event.currentTarget.value;
+    setCustom(choice === "custom");
+    if (choice !== "custom") setGridSize(Number(choice));
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (isValid && !busy) onSubmit(value);
+    if (canSubmit) onSubmit(value, grid);
   };
 
   return html`
@@ -54,7 +67,28 @@ export const BingoForm = ({ initialValue, onSubmit, busy }) => {
         Escribe un número entero entre ${MIN_CARDS} y ${MAX_CARDS}.
       </p>`}
 
-      <button type="submit" class="button" disabled=${busy || !isValid}>
+      <label class="spaced" for="gridChoice">Tamaño del cartón</label>
+      <select id="gridChoice" value=${custom ? "custom" : String(grid)} onChange=${handleGridChoice}>
+        ${PRESETS.map((n) => html`<option value=${String(n)}>${n} x ${n}</option>`)}
+        <option value="custom">Personalizado</option>
+      </select>
+
+      ${custom &&
+      html`<label class="spaced" for="gridSize">Casillas por lado</label>
+        <input
+          id="gridSize"
+          type="number"
+          min=${MIN_GRID}
+          max=${MAX_GRID}
+          step="1"
+          value=${gridSize}
+          aria-invalid=${!isGridValid}
+          onInput=${(event) => setGridSize(event.currentTarget.value)}
+        />`}
+      ${!isGridValid &&
+      html`<p class="field-error">Escribe un número entero entre ${MIN_GRID} y ${MAX_GRID}.</p>`}
+
+      <button type="submit" class="button" disabled=${!canSubmit}>
         ${busy ? "Generando PDF…" : "Generar cartones"}
       </button>
 
