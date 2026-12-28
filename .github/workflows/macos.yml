@@ -1,0 +1,26 @@
+name: App de macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["public/**", "main.go", "go.mod", "go.sum", "build/darwin/**", ".github/workflows/macos.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: build/darwin/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bingo-cartones-macos
+          path: bin/bingo-cartones-macos.zip
+          if-no-files-found: error

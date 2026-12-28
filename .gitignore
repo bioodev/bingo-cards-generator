@@ -5,6 +5,7 @@ dist/
 build/*
 !build/linux/
 !build/windows/
+!build/darwin/
 out/
 coverage/
 target/
