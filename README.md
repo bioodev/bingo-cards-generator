@@ -18,13 +18,9 @@
 
 ## 🔄 Cómo funciona
 
-```text
-Formulario (cantidad, tamaño, dibujo)
-    │
-    ├─▶ Reparte las 75 bolas en tantas columnas como tenga el cartón
-    ├─▶ Sortea los números de cada columna
-    └─▶ pdf-lib dibuja las páginas y el navegador descarga el PDF
-```
+![Arquitectura: el formulario alimenta el sorteo de números y la elección del dibujo central; pdf-lib arma con ambos un PDF A4 con un cartón por página, todo en el navegador](docs/arquitectura.png)
+
+Las 75 bolas se reparten en tantas columnas como tenga el cartón y se sortean los números de cada una. El diagrama se genera con [Trama](https://github.com/bioodev/trama) desde [docs/arquitectura.trama](docs/arquitectura.trama).
 
 ---
 

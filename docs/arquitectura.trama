@@ -1,0 +1,58 @@
+trama 1
+id: bingo-cartones
+tipo: arquitectura
+titulo: Cartones de bingo
+subtitulo: Del formulario al PDF listo para imprimir, sin salir del navegador
+fuente: public/src/
+icono: text-box-outline
+autor: bioodev
+fecha: dic 2026
+
+insignia: Sin build | console
+insignia: licencia MIT | license
+
+zona entrada : ENTRADA
+  icono: monitor
+  color: 1
+zona nucleo : EN TU NAVEGADOR
+  icono: package-variant-closed
+  color: 2
+zona salida : RESULTADO
+  icono: text-box-outline
+  color: 3
+
+nodo form [entrada] Formulario
+  detalle: Preact + htm
+  icono: monitor
+nodo sorteo [nucleo] Sorteo
+  detalle: 75 bolas por columnas
+  icono: console
+nodo dibujo [nucleo] Dibujo del centro
+  detalle: solo tamaños impares
+  icono: package-variant-closed
+nodo pdf [nucleo] Armado del PDF
+  detalle: pdf-lib, bajo demanda
+  icono: robot-outline
+  columna: 2
+nodo salida [salida] PDF A4
+  detalle: un cartón por página
+  icono: text-box-outline
+
+form -> sorteo
+  ruta: 1
+form -> dibujo
+  ruta: 2
+sorteo -> pdf
+  ruta: 1
+dibujo -> pdf
+  ruta: 2
+pdf -> salida
+
+leyenda: 1 | Los números de cada cartón
+leyenda: 2 | El dibujo elegido
+cifra: 100 | cartones máx. | text-box-outline
+cifra: 17 | dibujos | monitor
+cifra: 0 | servidores | chart-box-outline
+limite: Solo bingo de 75 bolas | alert-circle-outline
+limite: Cuadrados de 3x3 a 8x8 | alert-circle-outline
+limite: No compara cartones entre sí | alert-circle-outline
