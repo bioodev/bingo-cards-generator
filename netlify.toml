@@ -6,4 +6,5 @@
   [headers.values]
     Content-Security-Policy = "script-src 'self' 'sha256-iIIIOkwsSvmY+o5GQ4VoXji8zCpWr4dZeHTRxI3nNVo='; base-uri 'none'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
     Referrer-Policy = "no-referrer"

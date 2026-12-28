@@ -6,6 +6,7 @@ import { DEFAULT_GRID, normalizeCardCount } from "./constants.js";
 
 const App = () => {
   const [busy, setBusy] = useState(false);
+  const [center, setCenter] = useState("estrella");
   const [error, setError] = useState(null);
   const [pdfUrl, setPdfUrl] = useState(null);
   const [count, setCount] = useState(10);
@@ -14,18 +15,19 @@ const App = () => {
   // Libera el PDF anterior al reemplazarlo o descartarlo
   useEffect(() => () => pdfUrl && URL.revokeObjectURL(pdfUrl), [pdfUrl]);
 
-  const generate = async (numberOfCards, size) => {
+  const generate = async (numberOfCards, size, centerId) => {
     const total = normalizeCardCount(numberOfCards);
     setBusy(true);
     setError(null);
     setPdfUrl(null);
     setCount(total);
     setGridSize(size);
+    setCenter(centerId);
 
     try {
       // pdf-lib pesa harto: se carga sólo al generar
       const { generateBingoPdf } = await import("./pdf.js");
-      const bytes = await generateBingoPdf({ numberOfCards: total, gridSize: size });
+      const bytes = await generateBingoPdf({ numberOfCards: total, gridSize: size, center: centerId });
       setPdfUrl(URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })));
     } catch (err) {
       console.error(err);
@@ -43,9 +45,9 @@ const App = () => {
             pdfUrl=${pdfUrl}
             count=${count}
             onReset=${() => setPdfUrl(null)}
-            onRegenerate=${() => generate(count, gridSize)}
+            onRegenerate=${() => generate(count, gridSize, center)}
           />`
-        : html`<${BingoForm} initialValue=${count} initialGrid=${gridSize} onSubmit=${generate} busy=${busy} />
+        : html`<${BingoForm} initialValue=${count} initialGrid=${gridSize} initialCenter=${center} onSubmit=${generate} busy=${busy} />
             ${error && html`<p class="alert" role="alert">${error}</p>`}`}
     </main>
     <${Footer} />

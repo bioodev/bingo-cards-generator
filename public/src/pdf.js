@@ -1,8 +1,7 @@
 import { PDFDocument, StandardFonts, rgb } from "../vendor/pdf-lib.esm.min.js";
-import { normalizeCardCount, normalizeGridSize } from "./constants.js";
+import { findCenter, normalizeCardCount, normalizeGridSize } from "./constants.js";
 
 const DEFAULT_CONFIG = {
-  imageUrl: "logo.png",
   borderColor: [1, 53, 173],
   bingoBgColor: [1, 53, 173],
   bingoColor: [255, 255, 255],
@@ -59,6 +58,10 @@ export const placeText = (font, text, fontSize, width, height = width) => {
   };
 };
 
+/** Crédito exigido por la licencia cuando el cartón lleva un dibujo de OpenMoji. */
+export const creditFor = (center, size) =>
+  center.openmoji && size % 2 === 1 ? "Dibujo: OpenMoji (openmoji.org), CC BY-SA 4.0" : null;
+
 const embedLogo = async (pdfDoc, imageUrl) => {
   try {
     const response = await fetch(imageUrl);
@@ -72,19 +75,22 @@ const embedLogo = async (pdfDoc, imageUrl) => {
 
 /**
  * Genera el PDF de cartones de bingo enteramente en el navegador.
- * @param {{ numberOfCards?: number, gridSize?: number, config?: object }} options
+ * @param {{ numberOfCards?: number, gridSize?: number, center?: string, config?: object }} options
  * @returns {Promise<Uint8Array>} bytes del PDF
  */
-export const generateBingoPdf = async ({ numberOfCards = 10, gridSize, config } = {}) => {
+export const generateBingoPdf = async ({ numberOfCards = 10, gridSize, center: centerId, config } = {}) => {
   const options = { ...DEFAULT_CONFIG, ...config };
   const total = normalizeCardCount(numberOfCards);
   const size = normalizeGridSize(gridSize);
   // Solo las grillas impares tienen casilla central
   const center = size % 2 === 1 ? (size - 1) / 2 : -1;
+  const drawing = findCenter(centerId);
+  const credit = creditFor(drawing, size);
 
   const pdfDoc = await PDFDocument.create();
   const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-  const logo = await embedLogo(pdfDoc, options.imageUrl);
+  const imageUrl = options.imageUrl ?? drawing.image;
+  const logo = await embedLogo(pdfDoc, imageUrl);
 
   const isA4 = options.pageSize === "A4";
   const pageWidth = isA4 ? 595.28 : 612;
@@ -155,6 +161,12 @@ export const generateBingoPdf = async ({ numberOfCards = 10, gridSize, config } 
           drawCentered(page, text, options.numberFontSize * scale, x, y, borderRGB);
         }
       }
+    }
+
+    // Sin imagen cargada se dibuja FREE y no hay nada que acreditar
+    if (credit && logo) {
+      const width = boldFont.widthOfTextAtSize(credit, 8);
+      page.drawText(credit, { x: (pageWidth - width) / 2, y: 20, size: 8, font: boldFont, color: rgb(0.4, 0.45, 0.55) });
     }
   }
 

@@ -11,7 +11,8 @@ Sin servidor, sin registro y sin paso de build.
 
 1. Elige la cantidad de cartones (1 a 100).
 2. Elige el tamaño: 3x3, 4x4, 5x5 (por defecto) o personalizado hasta 8x8.
-3. Descarga el PDF (A4, un cartón por página) e imprímelo.
+3. Elige el dibujo del centro (solo en tamaños impares).
+4. Descarga el PDF (A4, un cartón por página) e imprímelo.
 
 ## Tecnología
 
@@ -21,7 +22,9 @@ Sin servidor, sin registro y sin paso de build.
 | [htm](https://github.com/developit/htm) | 3.1.1 | Plantillas sin compilar JSX |
 | [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Generar el PDF |
 
-Las tres van copiadas en `public/vendor/` con sus licencias: no hay CDN ni
+Iconos: [Phosphor](https://phosphoricons.com) 2.1.1. Dibujos: [OpenMoji](https://openmoji.org) 17.0.0.
+
+Las tres librerías van copiadas en `public/vendor/` con sus licencias: no hay CDN ni
 `npm install`. Los estilos son CSS propio.
 
 ## Desarrollo
@@ -61,8 +64,12 @@ tests/             pruebas del PDF
 - Solo bingo de 75 bolas y cartones cuadrados. Con 9x9 no alcanzan los números.
 - El logo va al centro solo en tamaños impares; en los pares no hay casilla central.
 - Los cartones son aleatorios: no se comprueba que no se repitan, aunque es muy improbable.
-- El logo se cambia reemplazando `public/logo.png` (PNG, idealmente cuadrado).
+- La estrella se cambia reemplazando `public/logo.png` (PNG, idealmente cuadrado).
 
 ## Autoría y licencia
 
 Proyecto de bioodev, reescrito con ayuda de Claude Code. Licencia [MIT](LICENSE).
+
+Los dibujos de `public/openmoji/` son de [OpenMoji](https://openmoji.org), con
+licencia [CC BY-SA 4.0](public/openmoji/LICENSE.txt), no MIT. Los PDF que los usan
+incluyen el crédito al pie.

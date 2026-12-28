@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { PDFDocument, StandardFonts } from "../public/vendor/pdf-lib.esm.min.js";
-import { columnRanges, generateBingoCard, generateBingoPdf, placeText } from "../public/src/pdf.js";
-import { normalizeCardCount, normalizeGridSize } from "../public/src/constants.js";
+import { columnRanges, creditFor, generateBingoCard, generateBingoPdf, placeText } from "../public/src/pdf.js";
+import { CENTERS, findCenter, normalizeCardCount, normalizeGridSize } from "../public/src/constants.js";
 
 const CELL = 115;
 const boldFont = async () =>
@@ -75,4 +76,18 @@ test("genera una página por cartón, aunque falle el logo", async () => {
 
 test("la cantidad se ajusta a 1–100", () => {
   assert.deepEqual([0, 2.9, 500, "x"].map(normalizeCardCount), [1, 2, 100, 1]);
+});
+
+test("cada dibujo del centro existe y por defecto es la estrella", () => {
+  CENTERS.forEach((c) =>
+    assert.ok(existsSync(new URL(`../public/${c.image}`, import.meta.url)), c.image)
+  );
+  assert.equal(findCenter().id, "estrella");
+  assert.equal(findCenter("no-existe").id, "estrella");
+});
+
+test("el crédito a OpenMoji va solo si el dibujo aparece", () => {
+  assert.match(creditFor(findCenter("trebol"), 5), /OpenMoji.*CC BY-SA 4\.0/);
+  assert.equal(creditFor(findCenter("trebol"), 4), null);
+  assert.equal(creditFor(findCenter("estrella"), 5), null);
 });

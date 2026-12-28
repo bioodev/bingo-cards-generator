@@ -8,9 +8,18 @@
       name="description"
       content="Genera cartones de bingo en PDF directamente en tu navegador. Gratis, sin registro y sin subir nada a un servidor."
     />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#1d4ed8" />
     <title>Generador de cartones de bingo</title>
     <link rel="stylesheet" href="styles.css" />
     <script type="importmap">{"imports":{"preact":"./vendor/preact.mjs"}}</script>
+    <link rel="modulepreload" href="vendor/preact.mjs" />
+    <link rel="modulepreload" href="vendor/hooks.mjs" />
+    <link rel="modulepreload" href="vendor/htm.module.js" />
+    <link rel="modulepreload" href="src/html.js" />
+    <link rel="modulepreload" href="src/components.js" />
+    <link rel="modulepreload" href="src/constants.js" />
+    <link rel="modulepreload" href="src/icons.js" />
     <script type="module" src="src/app.js"></script>
   </head>
   <body>
