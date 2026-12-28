@@ -2,6 +2,7 @@ import { render } from "preact";
 import { useEffect, useState } from "../vendor/hooks.mjs";
 import { html } from "./html.js";
 import { Header, Footer, BingoForm, Result } from "./components.js";
+import { handleExternalLink, isDesktop, openInBrowser } from "./desktop.js";
 import { DEFAULT_GRID, normalizeCardCount, pdfFileName } from "./constants.js";
 
 const App = () => {
@@ -56,5 +57,9 @@ const App = () => {
     <${Footer} />
   `;
 };
+
+if (isDesktop()) {
+  document.addEventListener("click", (event) => handleExternalLink(event, openInBrowser));
+}
 
 render(html`<${App} />`, document.getElementById("root"));

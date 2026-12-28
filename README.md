@@ -103,6 +103,7 @@ public/
 ├── src/
 │   ├── app.js       ← estado: formulario o resultado
 │   ├── components.js← cabecera, pie, formulario y resultado
+│   ├── about.js     ← modal "Acerca de"
 │   ├── pdf.js       ← sorteo y dibujo de los cartones
 │   ├── constants.js ← límites y lista de dibujos
 │   ├── desktop.js   ← guardado del PDF en la app de escritorio

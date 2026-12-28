@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "../vendor/hooks.mjs";
 import { html } from "./html.js";
+import { About } from "./about.js";
 import { Icon } from "./icons.js";
 import { isDesktop, savePdf } from "./desktop.js";
 import { CENTERS, MAX_CARDS, MAX_GRID, MIN_CARDS, MIN_GRID } from "./constants.js";
@@ -12,6 +13,7 @@ export const Header = () => html`
         <h1>Generador de cartones de bingo</h1>
         <p>PDF al instante, sin servidores ni registro</p>
       </div>
+      <${About} />
     </div>
   </header>
 `;
@@ -22,7 +24,8 @@ export const Footer = () => html`
     <p class="credits">
       Iconos de <a href="https://phosphoricons.com">Phosphor</a> (MIT). Dibujos de${" "}
       <a href="https://openmoji.org">OpenMoji</a>${" "}
-      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).${" "}
+      Hecho por bioodev.
     </p>
   </footer>
 `;

@@ -18,3 +18,16 @@ export const savePdf = async (url, fileName) => {
   const { Call } = await import("/wails/runtime.js");
   return Call.ByName("main.PDFService.Save", await toBase64(url), fileName);
 };
+
+/** La ventana no debe navegar fuera de la app: los enlaces web van al navegador. */
+export const handleExternalLink = (event, open) => {
+  const link = event.target.closest("a[href]");
+  if (!link || !link.href.startsWith("https://")) return;
+  event.preventDefault();
+  open(link.href);
+};
+
+export const openInBrowser = async (url) => {
+  const { Browser } = await import("/wails/runtime.js");
+  await Browser.OpenURL(url);
+};

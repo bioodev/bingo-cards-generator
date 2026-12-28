@@ -79,3 +79,19 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .button:focus-visible, .link:focus-visible, footer a:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 footer a:focus-visible { outline-color: #fff; }
 h2:focus { outline: none; }
+
+.about-button { margin-left: auto; min-height: 3rem; padding: 0 .75rem; font: inherit; font-size: .875rem; color: #fff; background: none; border: 1px solid rgb(255 255 255 / .5); border-radius: .5rem; cursor: pointer; white-space: nowrap; }
+.about-button:hover { background: var(--blue-dark); }
+.about-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* El diálogo vive dentro del header: se restituyen sus colores */
+dialog { width: min(26rem, calc(100vw - 2rem)); padding: 1.5rem; color: var(--text); background: #fff; border: 0; border-radius: .75rem; text-align: center; }
+dialog::backdrop { background: rgb(15 23 42 / .6); }
+dialog p, .brand dialog p { margin-bottom: .75rem; color: var(--text); font-size: 1rem; }
+dialog a { color: var(--blue); }
+dialog .hint, .brand dialog .hint { color: var(--muted); font-size: .875rem; }
+.signature { font-weight: 600; }
+@media (max-width: 26rem) {
+  .brand { gap: .5rem; }
+  h1 { font-size: 1.05rem; }
+  .about-button { padding: 0 .5rem; font-size: .75rem; }
+}
