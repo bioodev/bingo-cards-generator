@@ -10,7 +10,7 @@
 
 ## ✨ Qué incluye
 
-- **De 1 a 100 cartones** en un PDF A4, uno por página.
+- **De 1 a 100 cartones** en un PDF A4, uno por página, con fecha y hora en el nombre.
 - **Tamaño a elección:** 3x3, 4x4, 5x5 (por defecto) o personalizado hasta 8x8.
 - **Dibujo en el centro:** 17 opciones, en los tamaños impares.
 - **Privacidad:** el PDF se genera en tu navegador; no hay servidor ni registro.
@@ -44,6 +44,29 @@ npm test       # pruebas del PDF con node --test
 
 Los módulos ES no cargan al abrir `index.html` como archivo: hace falta el servidor local.
 
+## 🖥️ Escritorio
+
+La misma carpeta `public/` se empaqueta como aplicación con [Wails](https://wails.io) 3.2.0.
+El único cambio es que el PDF se guarda con el diálogo nativo. Está probada en Linux; el ejecutable
+de Windows se compila desde Linux y aún no se ha probado en Windows. No va firmado y usa
+WebView2, que Windows 10 y 11 suelen traer instalado. Para macOS todavía no hay versión.
+
+Requiere Go 1.26 o superior, la herramienta `wails3` y las librerías de desarrollo:
+
+```bash
+sudo apt install libgtk-3-dev libwebkit2gtk-4.1-dev
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0
+```
+
+```bash
+wails3 task run       # compila y abre la app
+wails3 task package   # genera bin/bingo-cartones.deb
+wails3 task build:windows   # genera bin/bingo-cartones.exe
+wails3 task test      # pruebas de la web y de Go
+```
+
+Se usa el modo GTK3 de Wails (etiqueta `gtk3`), que Wails considera heredado.
+
 ## 📦 Despliegue
 
 `public/` funciona en cualquier hosting estático. `netlify.toml` la declara y define
@@ -76,10 +99,14 @@ public/
 │   ├── components.js← cabecera, pie, formulario y resultado
 │   ├── pdf.js       ← sorteo y dibujo de los cartones
 │   ├── constants.js ← límites y lista de dibujos
+│   ├── desktop.js   ← guardado del PDF en la app de escritorio
 │   ├── icons.js     ← iconos de la interfaz
 │   └── html.js      ← htm conectado a Preact
 └── vendor/          ← librerías con versión fija y sus licencias
 tests/               ← pruebas del PDF
+main.go              ← app de escritorio (Wails)
+build/               ← iconos y configuración para .deb y .exe
+Taskfile.yml         ← comandos de escritorio
 ```
 
 ---

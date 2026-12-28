@@ -39,3 +39,11 @@ export const CENTERS = [
 ];
 
 export const findCenter = (id) => CENTERS.find((c) => c.id === id) ?? CENTERS[0];
+
+/** Nombre con fecha y hora locales, para que una tanda no pise a otra. */
+export const pdfFileName = (date = new Date()) => {
+  const two = (n) => String(n).padStart(2, "0");
+  const day = [date.getFullYear(), two(date.getMonth() + 1), two(date.getDate())].join("-");
+  const time = [date.getHours(), date.getMinutes(), date.getSeconds()].map(two).join("");
+  return `cartones-bingo-${day}-${time}.pdf`;
+};

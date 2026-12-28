@@ -1,0 +1,20 @@
+name: bingo-cartones
+arch: amd64
+platform: linux
+version: 2.0.0
+section: utils
+maintainer: bioodev <99371693+bioodev@users.noreply.github.com>
+description: Generador de cartones de bingo en PDF
+homepage: https://github.com/bioodev/bingo-cards-generator
+license: MIT
+contents:
+  - src: ./bin/bingo-cartones
+    dst: /usr/local/bin/bingo-cartones
+  - src: ./build/linux/icon.png
+    dst: /usr/share/icons/hicolor/256x256/apps/bingo-cartones.png
+  - src: ./build/linux/bingo-cartones.desktop
+    dst: /usr/share/applications/bingo-cartones.desktop
+# Modo GTK3 de Wails (etiqueta gtk3)
+depends:
+  - libgtk-3-0
+  - libwebkit2gtk-4.1-0

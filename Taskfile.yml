@@ -1,0 +1,33 @@
+version: "3"
+
+# Comandos de la app de escritorio. Se ejecutan con `wails3 task <nombre>`.
+tasks:
+  test:
+    cmds:
+      - npm test
+      - go test -tags gtk3 ./...
+
+  build:
+    cmds:
+      - go build -tags gtk3,production -trimpath -ldflags="-s -w" -o bin/bingo-cartones .
+
+  run:
+    deps: [build]
+    cmds:
+      - ./bin/bingo-cartones
+
+  package:
+    deps: [build]
+    cmds:
+      - wails3 tool package -format deb -name bingo-cartones -config ./build/linux/nfpm.yaml -out ./bin
+
+  build:windows:
+    # Se compila desde Linux: en Windows, Wails no necesita compilador de C
+    cmds:
+      - wails3 generate syso -arch amd64 -icon build/windows/icon.ico -manifest build/windows/wails.exe.manifest -info build/windows/info.json -out rsrc_windows_amd64.syso
+      - defer: rm -f rsrc_windows_amd64.syso
+      - cmd: go build -tags production -trimpath -ldflags="-s -w -H windowsgui" -o bin/bingo-cartones.exe .
+    env:
+      GOOS: windows
+      GOARCH: amd64
+      CGO_ENABLED: "0"

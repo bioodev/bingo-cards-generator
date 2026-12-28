@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cartones de bingo
+Comment=Genera cartones de bingo en PDF
+Exec=/usr/local/bin/bingo-cartones
+Icon=bingo-cartones
+Terminal=false
+Categories=Utility;
+StartupWMClass=bingo-cartones

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "../vendor/hooks.mjs";
 import { html } from "./html.js";
 import { Icon } from "./icons.js";
+import { isDesktop, savePdf } from "./desktop.js";
 import { CENTERS, MAX_CARDS, MAX_GRID, MIN_CARDS, MIN_GRID } from "./constants.js";
 
 export const Header = () => html`
@@ -157,7 +158,29 @@ export const BingoForm = ({ initialValue, initialGrid, initialCenter, onSubmit, 
   `;
 };
 
-export const Result = ({ pdfUrl, count, onReset, onRegenerate }) => {
+// La ventana de escritorio no descarga ni abre pestañas: se guarda con un diálogo
+const SaveButton = ({ pdfUrl, fileName }) => {
+  const [status, setStatus] = useState("");
+
+  const save = async () => {
+    setStatus("");
+    try {
+      if (await savePdf(pdfUrl, fileName)) setStatus("PDF guardado.");
+    } catch (err) {
+      console.error(err);
+      setStatus("No se pudo guardar el PDF. Intenta de nuevo.");
+    }
+  };
+
+  return html`
+    <button type="button" class="button" onClick=${save}>
+      <${Icon} name="download" />Guardar PDF
+    </button>
+    <p class="note" role="status">${status}</p>
+  `;
+};
+
+export const Result = ({ pdfUrl, fileName, count, onReset, onRegenerate }) => {
   // El formulario desaparece: se lleva el foco al resultado
   const titleRef = useRef(null);
   useEffect(() => titleRef.current.focus(), []);
@@ -166,12 +189,18 @@ export const Result = ({ pdfUrl, count, onReset, onRegenerate }) => {
   <div class="card result">
     <div class="check"><${Icon} name="done" /></div>
     <h2 ref=${titleRef} tabindex="-1">${count} ${count === 1 ? "cartón listo" : "cartones listos"}</h2>
-    <p class="hint">El archivo se generó en tu navegador. Descárgalo o ábrelo para imprimir.</p>
+    <p class="hint">${isDesktop()
+        ? "Guarda el archivo y ábrelo para imprimir."
+        : "El archivo se generó en tu navegador. Descárgalo o ábrelo para imprimir."}</p>
 
-    <a class="button" href=${pdfUrl} download="cartones-bingo.pdf"><${Icon} name="download" />Descargar PDF</a>
-    <a class="button secondary" href=${pdfUrl} target="_blank" rel="noreferrer">
-      <${Icon} name="open" />Abrir en una pestaña
-    </a>
+    ${isDesktop()
+      ? html`<${SaveButton} pdfUrl=${pdfUrl} fileName=${fileName} />`
+      : html`
+      <a class="button" href=${pdfUrl} download=${fileName}><${Icon} name="download" />Descargar PDF</a>
+      <a class="button secondary" href=${pdfUrl} target="_blank" rel="noreferrer">
+        <${Icon} name="open" />Abrir en una pestaña
+      </a>
+        `}
 
     <div class="actions">
       <button type="button" class="link" onClick=${onRegenerate}>

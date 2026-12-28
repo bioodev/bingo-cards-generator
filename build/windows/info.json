@@ -1,0 +1,16 @@
+{
+	"fixed": {
+		"file_version": "2.0.0",
+		"product_version": "2.0.0"
+	},
+	"info": {
+		"0409": {
+			"FileVersion": "2.0.0",
+			"ProductVersion": "2.0.0",
+			"CompanyName": "bioodev",
+			"FileDescription": "Generador de cartones de bingo en PDF",
+			"LegalCopyright": "2024-2026 bioodev",
+			"ProductName": "Cartones de bingo"
+		}
+	}
+}

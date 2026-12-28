@@ -2,7 +2,9 @@
 node_modules/
 .next/
 dist/
-build/
+build/*
+!build/linux/
+!build/windows/
 out/
 coverage/
 target/
@@ -23,3 +25,5 @@ Thumbs.db
 .vscode/
 .idea/
 .playwright-mcp/
+bin/
+*.syso
