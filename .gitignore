@@ -1,2 +1,25 @@
-node_modules
-bingo_cards.pdf
+# Dependencias y artefactos
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+target/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.playwright-mcp/

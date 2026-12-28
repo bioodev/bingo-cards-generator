@@ -1,0 +1,64 @@
+# Generador de cartones de bingo
+
+Genera cartones de bingo de 75 bolas en PDF, **enteramente en el navegador**.
+Sin servidor, sin registro y sin paso de build.
+
+![La aplicación y un cartón generado](docs/captura.png)
+
+## Uso
+
+1. Elige la cantidad de cartones (1 a 100).
+2. Descarga el PDF (A4, un cartón por página) e imprímelo.
+
+## Tecnología
+
+| Pieza | Versión | Para qué |
+|---|---|---|
+| [Preact](https://preactjs.com/) | 11.3.0 | Interfaz |
+| [htm](https://github.com/developit/htm) | 3.1.1 | Plantillas sin compilar JSX |
+| [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Generar el PDF |
+
+Las tres van copiadas en `public/vendor/` con sus licencias: no hay CDN ni
+`npm install`. Los estilos son CSS propio.
+
+## Desarrollo
+
+Los módulos ES no cargan desde `file://`, así que hace falta un servidor local:
+
+```bash
+npm run dev    # python3 -m http.server en http://localhost:5173
+npm test       # pruebas con node --test (Node 20 o superior)
+```
+
+## Publicar
+
+La carpeta `public/` se sirve tal cual en cualquier hosting estático.
+`netlify.toml` ya la declara y define las cabeceras de seguridad. Si cambias el
+`importmap` de `index.html`, hay que actualizar su hash en la
+`Content-Security-Policy`.
+
+## Estructura
+
+```
+public/
+  index.html       importmap y punto de entrada
+  styles.css
+  logo.png         va en el centro del cartón; si falta, dice FREE
+  src/
+    app.js         estado (formulario ↔ resultado)
+    components.js  cabecera, pie, formulario y resultado
+    pdf.js         números y dibujo de los cartones
+    constants.js   límites de cantidad
+  vendor/          librerías con versión fija
+tests/             pruebas del PDF
+```
+
+## Límites
+
+- Solo bingo de 75 bolas.
+- Los cartones son aleatorios: no se comprueba que no se repitan, aunque es muy improbable.
+- El logo se cambia reemplazando `public/logo.png` (PNG, idealmente cuadrado).
+
+## Autoría y licencia
+
+Proyecto de bioodev, reescrito con ayuda de Claude Code. Licencia [MIT](LICENSE).

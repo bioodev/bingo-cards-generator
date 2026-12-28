@@ -1,0 +1,57 @@
+:root {
+  --blue: #1d4ed8;
+  --blue-dark: #1e40af;
+  --blue-light: #dbeafe;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --background: #f8fafc;
+  --error: #dc2626;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+h1, h2, p { margin: 0; }
+
+header { background: var(--blue); color: #fff; }
+.brand { max-width: 48rem; margin: 0 auto; padding: 1.25rem 1rem; display: flex; align-items: center; gap: .75rem; }
+.brand img { border-radius: .25rem; }
+h1 { font-size: 1.25rem; line-height: 1.25; }
+.brand p { color: var(--blue-light); font-size: .875rem; }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2.5rem 1rem; }
+footer { background: var(--blue); color: var(--blue-light); text-align: center; font-size: .875rem; padding: 1rem; }
+
+.card { width: 100%; max-width: 28rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; box-shadow: 0 1px 2px rgb(0 0 0 / .05); padding: 1.5rem; }
+h2 { font-size: 1.5rem; line-height: 1.33; margin-bottom: .25rem; }
+.hint { color: var(--muted); font-size: .875rem; margin-bottom: 1.5rem; }
+label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .5rem; color: #334155; }
+input { width: 100%; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .75rem; }
+input:focus { outline: 2px solid #3b82f6; outline-offset: 0; }
+.field-error { color: var(--error); font-size: .875rem; margin-top: .5rem; }
+.wait { color: var(--muted); font-size: .875rem; margin-top: .75rem; text-align: center; }
+.alert { margin-top: 1rem; color: var(--error); font-size: .875rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: .5rem; padding: .5rem 1rem; }
+
+.button { display: block; width: 100%; font: inherit; font-weight: 600; text-align: center; text-decoration: none; color: #fff; background: var(--blue); border: 1px solid transparent; border-radius: .5rem; padding: .75rem; cursor: pointer; }
+.button:hover { background: var(--blue-dark); }
+.button:disabled { background: var(--border); cursor: not-allowed; }
+form .button { margin-top: 1.5rem; }
+.button.secondary { margin-top: .75rem; color: #334155; background: #fff; border-color: var(--border); }
+.button.secondary:hover { background: var(--background); }
+
+.result { text-align: center; }
+.check { font-size: 2.25rem; margin-bottom: .5rem; }
+.actions { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.link { flex: 1; font: inherit; font-size: .875rem; color: var(--blue); background: none; border: 0; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.link.muted { color: #475569; }
