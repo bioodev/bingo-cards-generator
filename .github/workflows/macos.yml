@@ -1,10 +1,8 @@
 name: App de macOS
 
+# Solo manual: macOS está pendiente de validar
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["public/**", "main.go", "go.mod", "go.sum", "build/darwin/**", ".github/workflows/macos.yml"]
 
 permissions:
   contents: read

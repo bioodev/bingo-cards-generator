@@ -22,14 +22,28 @@ type PDFService struct{}
 
 // Save pregunta dónde guardar y escribe el archivo. Devuelve false si se canceló.
 func (s *PDFService) Save(data, fileName string) (bool, error) {
+	// Sin carpeta inicial, el diálogo usa la de arranque, que puede no ser escribible
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return false, err
+	}
 	path, err := application.Get().Dialog.SaveFile().
+		SetDirectory(home).
 		SetFilename(filepath.Base(fileName)).
 		AddFilter("PDF", "*.pdf").
 		PromptForSingleSelection()
-	if err != nil || path == "" {
+	if err != nil {
+		log.Printf("falló el diálogo para guardar: %v", err)
 		return false, err
 	}
-	return true, writePDF(path, data)
+	if path == "" {
+		return false, nil
+	}
+	if err := writePDF(path, data); err != nil {
+		log.Printf("no se pudo guardar el PDF en %q: %v", path, err)
+		return false, err
+	}
+	return true, nil
 }
 
 func writePDF(path, data string) error {

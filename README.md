@@ -67,6 +67,12 @@ wails3 task test      # pruebas de la web y de Go
 
 Se usa el modo GTK3 de Wails (etiqueta `gtk3`), que Wails considera heredado.
 
+## 🚧 Pendientes
+
+- **macOS:** existen el flujo manual `.github/workflows/macos.yml` y `build/darwin/`, pero aún no hay una compilación terminada.
+- **Windows:** el `.exe` compila, pero no se ha probado en Windows.
+- **Linux:** falta probar el `.deb` en un escritorio real.
+
 ## 📦 Despliegue
 
 `public/` funciona en cualquier hosting estático. `netlify.toml` la declara y define
