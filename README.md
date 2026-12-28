@@ -3,6 +3,8 @@
 Genera cartones de bingo de 75 bolas en PDF, **enteramente en el navegador**.
 Sin servidor, sin registro y sin paso de build.
 
+**Demo:** https://bingo-bioodev.netlify.app
+
 ![La aplicación y un cartón generado](docs/captura.png)
 
 ## Uso
