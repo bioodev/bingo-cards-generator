@@ -1,75 +1,103 @@
-# Generador de cartones de bingo
+# 🎱 Generador de cartones de bingo
 
-Genera cartones de bingo de 75 bolas en PDF, **enteramente en el navegador**.
-Sin servidor, sin registro y sin paso de build.
+![Preact](https://img.shields.io/badge/Preact-11.3.0-blue) ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-blue) ![pdf-lib](https://img.shields.io/badge/pdf--lib-1.17.1-blue) ![Netlify](https://img.shields.io/badge/Netlify-est%C3%A1tico-blue) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+
+> Cartones de bingo de 75 bolas listos para imprimir, para colegios, clubes, fiestas y beneficios.
 
 **Demo:** https://bingo-bioodev.netlify.app
 
-![La aplicación y un cartón generado](docs/captura.png)
+![El formulario y un cartón generado](docs/captura.png)
 
-## Uso
+## ✨ Qué incluye
 
-1. Elige la cantidad de cartones (1 a 100).
-2. Elige el tamaño: 3x3, 4x4, 5x5 (por defecto) o personalizado hasta 8x8.
-3. Elige el dibujo del centro (solo en tamaños impares).
-4. Descarga el PDF (A4, un cartón por página) e imprímelo.
+- **De 1 a 100 cartones** en un PDF A4, uno por página.
+- **Tamaño a elección:** 3x3, 4x4, 5x5 (por defecto) o personalizado hasta 8x8.
+- **Dibujo en el centro:** 17 opciones, en los tamaños impares.
+- **Privacidad:** el PDF se genera en tu navegador; no hay servidor ni registro.
+- **Sin build:** se sirve la carpeta `public/` tal cual.
 
-## Tecnología
+## 🔄 Cómo funciona
 
-| Pieza | Versión | Para qué |
+```text
+Formulario (cantidad, tamaño, dibujo)
+    │
+    ├─▶ Reparte las 75 bolas en tantas columnas como tenga el cartón
+    ├─▶ Sortea los números de cada columna
+    └─▶ pdf-lib dibuja las páginas y el navegador descarga el PDF
+```
+
+---
+
+## ⚙️ Requisitos
+
+Para usarlo basta un navegador actualizado. Para desarrollar:
+
+| | Qué | Para qué |
 |---|---|---|
-| [Preact](https://preactjs.com/) | 11.3.0 | Interfaz |
-| [htm](https://github.com/developit/htm) | 3.1.1 | Plantillas sin compilar JSX |
-| [pdf-lib](https://pdf-lib.js.org/) | 1.17.1 | Generar el PDF |
+| 🐍 | Python 3 | Servidor local |
+| 🟢 | Node.js 20 o superior | Pruebas |
 
-Iconos: [Phosphor](https://phosphoricons.com) 2.1.1. Dibujos: [OpenMoji](https://openmoji.org) 17.0.0.
+No hay dependencias que instalar: las librerías van en `public/vendor/`.
 
-Las tres librerías van copiadas en `public/vendor/` con sus licencias: no hay CDN ni
-`npm install`. Los estilos son CSS propio.
-
-## Desarrollo
-
-Los módulos ES no cargan desde `file://`, así que hace falta un servidor local:
+## 🚀 Uso
 
 ```bash
-npm run dev    # python3 -m http.server en http://localhost:5173
-npm test       # pruebas con node --test (Node 20 o superior)
+npm run dev    # http://localhost:5173
+npm test       # pruebas del PDF con node --test
 ```
 
-## Publicar
+Los módulos ES no cargan al abrir `index.html` como archivo: hace falta el servidor local.
 
-La carpeta `public/` se sirve tal cual en cualquier hosting estático.
-`netlify.toml` ya la declara y define las cabeceras de seguridad. Si cambias el
-`importmap` de `index.html`, hay que actualizar su hash en la
-`Content-Security-Policy`.
+## 📦 Despliegue
 
-## Estructura
+`public/` funciona en cualquier hosting estático. `netlify.toml` la declara y define
+las cabeceras de seguridad. Si cambias el `importmap` de `index.html`, hay que
+actualizar su hash en la `Content-Security-Policy`.
 
-```
-public/
-  index.html       importmap y punto de entrada
-  styles.css
-  logo.png         va en el centro del cartón; si falta, dice FREE
-  src/
-    app.js         estado (formulario ↔ resultado)
-    components.js  cabecera, pie, formulario y resultado
-    pdf.js         números y dibujo de los cartones
-    constants.js   límites de cantidad
-  vendor/          librerías con versión fija
-tests/             pruebas del PDF
-```
+## 💡 Decisiones
 
-## Límites
+- **Sin build:** Preact con `htm` evita compilar JSX, y un `importmap` resuelve las librerías.
+- **Librerías copiadas, no desde un CDN:** la app no depende de terceros para funcionar.
+- **`pdf-lib` bajo demanda:** es lo más pesado y solo se carga al generar.
+- **Siempre 75 bolas:** el mismo bombo sirve para todos los tamaños.
+
+## ⚠️ Limitaciones
 
 - Solo bingo de 75 bolas y cartones cuadrados. Con 9x9 no alcanzan los números.
-- El logo va al centro solo en tamaños impares; en los pares no hay casilla central.
-- Los cartones son aleatorios: no se comprueba que no se repitan, aunque es muy improbable.
-- La estrella se cambia reemplazando `public/logo.png` (PNG, idealmente cuadrado).
+- Los tamaños pares no tienen casilla central, así que no llevan dibujo.
+- No se comprueba que dos cartones sean distintos, aunque es muy improbable que se repitan.
 
-## Autoría y licencia
+## 🗂️ Estructura
 
-Proyecto de bioodev, reescrito con ayuda de Claude Code. Licencia [MIT](LICENSE).
+```text
+public/
+├── index.html       ← importmap y punto de entrada
+├── styles.css       ← estilos propios
+├── logo.png         ← estrella del centro (opción por defecto)
+├── openmoji/        ← dibujos para el centro
+├── src/
+│   ├── app.js       ← estado: formulario o resultado
+│   ├── components.js← cabecera, pie, formulario y resultado
+│   ├── pdf.js       ← sorteo y dibujo de los cartones
+│   ├── constants.js ← límites y lista de dibujos
+│   ├── icons.js     ← iconos de la interfaz
+│   └── html.js      ← htm conectado a Preact
+└── vendor/          ← librerías con versión fija y sus licencias
+tests/               ← pruebas del PDF
+```
 
-Los dibujos de `public/openmoji/` son de [OpenMoji](https://openmoji.org), con
-licencia [CC BY-SA 4.0](public/openmoji/LICENSE.txt), no MIT. Los PDF que los usan
-incluyen el crédito al pie.
+---
+
+## 📚 Referencias
+
+| Recurso | Uso | Licencia |
+|---|---|---|
+| [Preact](https://preactjs.com/) 11.3.0 | Interfaz | [MIT](public/vendor/LICENSE-preact.txt) |
+| [htm](https://github.com/developit/htm) 3.1.1 | Plantillas | [Apache 2.0](public/vendor/LICENSE-htm.txt) |
+| [pdf-lib](https://pdf-lib.js.org/) 1.17.1 | PDF | [MIT](public/vendor/LICENSE-pdf-lib.txt) |
+| [Phosphor](https://phosphoricons.com) 2.1.1 | Iconos | [MIT](public/vendor/LICENSE-phosphor.txt) |
+| [OpenMoji](https://openmoji.org) 17.0.0 | Dibujos | [CC BY-SA 4.0](public/openmoji/LICENSE.txt) |
+
+El código es de bioodev, reescrito con ayuda de Claude Code, con licencia [MIT](LICENSE).
+Los dibujos de `public/openmoji/` no son MIT: conservan su licencia, y los PDF que
+los usan llevan el crédito al pie.
